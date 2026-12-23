@@ -28,10 +28,11 @@ locals {
   author   = { email = "$${{ has(body.actor) && has(body.actor.email) && body.actor.email != null ? body.actor.email : \"\" }}" }
 
   # Linear sends an app's comment as a user's, with an address of its own domain. That is not documented, so the link
-  # in a question marks Spotlight's own comment too: taken for an answer, it would make the task ask again, forever.
+  # that ends a question marks Spotlight's own comment too: taken for an answer, it would make the task ask again,
+  # forever. A person who quotes the question answers below it.
   app_email   = "(has(body.actor) && body.actor != null && has(body.actor.email) && body.actor.email != null && body.actor.email.endsWith(\"@oauthapp.linear.app\"))"
   answer_link = "[Answer in Spotlight]("
-  is_question = "(has(body.data.body) && body.data.body != null && body.data.body.contains(\"${local.answer_link}\"))"
+  is_question = "(has(body.data.body) && body.data.body != null && body.data.body.matches(\"\\\\[Answer in Spotlight\\\\]\\\\([^)]*\\\\)\\\\s*$\"))"
 
   is_issue   = "has(body.type) && body.type == \"Issue\" && has(body.action) && has(body.data)"
   by_an_app  = "${local.app_email} || (has(body.data.botActor) && body.data.botActor != null) || (has(body.actor) && body.actor != null && has(body.actor.type) && body.actor.type == \"OauthClient\")"

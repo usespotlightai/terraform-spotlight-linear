@@ -67,7 +67,7 @@ When the issue opens a task, Spotlight comments on the issue with a link to the 
 
 ### Answer a question
 
-When a task asks a person, Spotlight posts the question as a comment on the task's issue, with a link to answer it in Spotlight. A task that has no Linear issue posts nothing to Linear. A comment on the issue by a person is a note on the task, and answers the question the task waits on. A comment by an app, Spotlight's own included, is ignored. The note shows the avatar of the member who uses the email of the Linear user.
+When a task asks a person, Spotlight posts the question as a comment on the task's issue, with a link to answer it in Spotlight. A task that has no Linear issue posts nothing to Linear. A comment on the issue by a person is a note on the task, and answers the question the task waits on. A comment by an app, Spotlight's own included, is ignored, and so is one that ends with a question's **Answer in Spotlight** link. To quote a question, write your answer below it. The note shows the avatar of the member who uses the email of the Linear user.
 
 When the task reaches the end of its line, Spotlight comments on the issue that the task is complete, with its pull request.
 

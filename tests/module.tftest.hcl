@@ -233,7 +233,7 @@ run "answers_with_a_comment" {
   }
 
   assert {
-    condition     = strcontains(spotlight_integration.this[0].definition.webhook.events[1].when, "body.actor.email.endsWith(\"@oauthapp.linear.app\")") && strcontains(spotlight_integration.this[0].definition.webhook.events[1].when, "!(has(body.data.body) && body.data.body != null && body.data.body.contains(\"[Answer in Spotlight](\"))")
+    condition     = strcontains(spotlight_integration.this[0].definition.webhook.events[1].when, "body.actor.email.endsWith(\"@oauthapp.linear.app\")") && strcontains(spotlight_integration.this[0].definition.webhook.events[1].when, "!(has(body.data.body) && body.data.body != null && body.data.body.matches(\"\\\\[Answer in Spotlight\\\\]\\\\([^)]*\\\\)\\\\s*$\"))")
     error_message = "Spotlight's own comment, which Linear sends as a user's, answers nothing."
   }
 
