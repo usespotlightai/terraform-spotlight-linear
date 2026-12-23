@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.0-rc.6](https://github.com/usespotlightai/terraform-spotlight-linear/compare/v0.1.0-rc.5...v0.1.0-rc.6) (2026-12-23)
+
+
+### Bug Fixes
+
+* don't take Spotlight's own comment for an answer ([#11](https://github.com/usespotlightai/terraform-spotlight-linear/issues/11)) ([27e53ad](https://github.com/usespotlightai/terraform-spotlight-linear/commit/27e53ad098b4d50894660c7809d68b2cd0eba019))
+
 ## [0.1.0-rc.5](https://github.com/usespotlightai/terraform-spotlight-linear/compare/v0.1.0-rc.4...v0.1.0-rc.5) (2026-11-15)
 
 
