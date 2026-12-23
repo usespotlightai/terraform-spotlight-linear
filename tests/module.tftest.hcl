@@ -233,7 +233,17 @@ run "answers_with_a_comment" {
   }
 
   assert {
-    condition     = strcontains(spotlight_integration.this[0].definition.webhook.events[1].when, "!((has(body.data.botActor) && body.data.botActor != null) || (") && strcontains(spotlight_integration.this[0].definition.webhook.events[1].when, "body.actor.type == \"OauthClient\")")
+    condition     = strcontains(spotlight_integration.this[0].definition.webhook.events[1].when, "body.actor.email.endsWith(\"@oauthapp.linear.app\")") && strcontains(spotlight_integration.this[0].definition.webhook.events[1].when, "!(has(body.data.body) && body.data.body != null && body.data.body.matches(\"\\\\[Answer in Spotlight\\\\]\\\\([^)]*\\\\)\\\\s*$\"))")
+    error_message = "Spotlight's own comment, which Linear sends as a user's, answers nothing."
+  }
+
+  assert {
+    condition     = strcontains(spotlight_integration.this[0].definition.on["task.asked"][0].to.text, "[Answer in Spotlight](")
+    error_message = "A question carries the link that marks it as Spotlight's own."
+  }
+
+  assert {
+    condition     = strcontains(spotlight_integration.this[0].definition.webhook.events[1].when, "(has(body.data.botActor) && body.data.botActor != null) || (") && strcontains(spotlight_integration.this[0].definition.webhook.events[1].when, "body.actor.type == \"OauthClient\")")
     error_message = "A comment by an app, Spotlight's own included, answers nothing."
   }
 }
