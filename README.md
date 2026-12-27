@@ -15,6 +15,7 @@ Linear ──webhook (signed with the signing secret)──▶ webhook_url
                                                        │
 task opened ────────commentCreate (as the app)─────────┤ on the task's issue
 task asks a question ─commentCreate (as the app)───────┤
+an agent replies ───commentCreate (as the app)─────────┤
 task finished ──────commentCreate (as the app)─────────┘
 ```
 
@@ -70,6 +71,10 @@ When the issue opens a task, Spotlight comments on the issue with a link to the 
 When a task asks a person, Spotlight posts the question as a comment on the task's issue, with a link to answer it in Spotlight. A task that has no Linear issue posts nothing to Linear. A comment on the issue by a person is a note on the task, and answers the question the task waits on. A comment by an app, Spotlight's own included, is ignored, and so is one that ends with a question's **Answer in Spotlight** link. To quote a question, write your answer below it. The note shows the avatar of the member who uses the email of the Linear user.
 
 When the task reaches the end of its line, Spotlight comments on the issue that the task is complete, with its pull request.
+
+### Ask a named agent
+
+If the team has [named agents](https://docs.usespotlight.ai/docs/agents/agents-on-your-team), a comment such as `@Juno can you check this?` on an issue with a task asks that agent instead of the task's line. The task keeps waiting for its answer. What an agent says on the task is a comment on the issue, which starts with the agent's name. The comment must be by a member of the team.
 
 ### React to a finished issue
 
