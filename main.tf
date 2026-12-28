@@ -104,6 +104,13 @@ locals {
         text   = "$${{ ask.body + (ask.link != null ? \"\\n\\n${local.answer_link}\" + string(ask.link) + \")\" : \"\") }}"
       }
     }]
+    "task.agent-replied" = [{
+      action = "post-comment"
+      to = {
+        thread = local.on_issue
+        text   = "$${{ \"**\" + said.agent + \"**\\n\\n\" + said.body }}"
+      }
+    }]
     "task.opened" = var.acknowledge ? [{
       action = "post-comment"
       to = {

@@ -262,6 +262,15 @@ run "raises_completed_and_canceled" {
   }
 }
 
+run "posts_what_an_agent_says_on_the_issue" {
+  command = plan
+
+  assert {
+    condition     = spotlight_integration.this[0].definition.on["task.agent-replied"][0].to.thread == spotlight_integration.this[0].definition.on["task.asked"][0].to.thread && strcontains(spotlight_integration.this[0].definition.on["task.agent-replied"][0].to.text, "said.agent")
+    error_message = "What an agent says is a comment on the task's issue, with the agent's name."
+  }
+}
+
 run "asks_on_the_issue" {
   command = plan
 
