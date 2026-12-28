@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.0-rc.7](https://github.com/usespotlightai/terraform-spotlight-linear/compare/v0.1.0-rc.6...v0.1.0-rc.7) (2026-12-28)
+
+
+### Features
+
+* post what an agent says on a task ([#13](https://github.com/usespotlightai/terraform-spotlight-linear/issues/13)) ([3375849](https://github.com/usespotlightai/terraform-spotlight-linear/commit/337584926e3444e46ad286c5d8df9860af43ad04))
+
 ## [0.1.0-rc.6](https://github.com/usespotlightai/terraform-spotlight-linear/compare/v0.1.0-rc.5...v0.1.0-rc.6) (2026-12-23)
 
 

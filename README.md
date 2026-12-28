@@ -43,7 +43,7 @@ terraform {
 
 module "linear" {
   source  = "usespotlightai/linear/spotlight"
-  version = "0.1.0-rc.6" # x-release-please-version
+  version = "0.1.0-rc.7" # x-release-please-version
 
   workspace = "acme"
   team      = "core"
